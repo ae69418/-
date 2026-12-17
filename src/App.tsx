@@ -1246,7 +1246,7 @@ export default function App() {
   );
 
   return (
-    <div id="app-scroll-root" className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div id="app-scroll-root" className="app-shell bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {showSplash && <SplashIntro onDone={() => setShowSplash(false)} />}
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
       <OfflineIndicator />
@@ -1307,7 +1307,7 @@ export default function App() {
         <>
 
       {/* Top Sticky App Bar */}
-      <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 no-print">
+      <header className="app-topbar sticky top-0 z-30 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 no-print">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white shrink-0">
@@ -1343,7 +1343,7 @@ export default function App() {
       >
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block lg:col-span-3 no-print">
-          <div className="sticky top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 shadow-sm space-y-1.5">
+          <div className="app-sidebar sticky top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 shadow-sm space-y-1.5">
             <div className="px-3 py-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
               <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                 {user.name}
@@ -1746,7 +1746,7 @@ export default function App() {
         aria-hidden={keyboardOpen}
         className={`${
           keyboardOpen ? 'hidden' : 'lg:hidden'
-        } fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 no-print`}
+        } app-bottom-nav fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 no-print`}
       >
         <div className="relative h-full">
           {/* Sliding top indicator in RTL */}

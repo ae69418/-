@@ -10,6 +10,195 @@
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(219 234 254 / 38%), transparent 34%),
+    radial-gradient(ellipse at 100% 100%, rgb(224 231 255 / 28%), transparent 32%);
+  background-attachment: fixed;
+}
+
+.dark .app-shell {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(30 58 138 / 18%), transparent 34%),
+    radial-gradient(ellipse at 100% 100%, rgb(49 46 129 / 14%), transparent 32%);
+}
+
+.app-topbar {
+  box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+}
+
+.app-sidebar {
+  box-shadow: 0 16px 36px rgb(15 23 42 / 5%);
+}
+
+.app-bottom-nav {
+  box-shadow: 0 -8px 26px rgb(15 23 42 / 5%);
+}
+
+.login-stage {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgb(96 165 250 / 18%), transparent 34%),
+    radial-gradient(ellipse at 92% 84%, rgb(129 140 248 / 13%), transparent 34%),
+    linear-gradient(135deg, #f8fbff 0%, #f2f6ff 52%, #fafbff 100%);
+}
+
+.dark .login-stage {
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgb(30 64 175 / 24%), transparent 36%),
+    radial-gradient(ellipse at 92% 84%, rgb(67 56 202 / 18%), transparent 34%),
+    linear-gradient(135deg, #080f1f 0%, #0c162a 52%, #0b1020 100%);
+}
+
+.login-header {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand-mark {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #eaf2ff);
+  box-shadow: 0 8px 20px rgb(37 99 235 / 16%);
+}
+
+.login-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+}
+
+.login-panel {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgb(30 64 175 / 10%), 0 2px 8px rgb(15 23 42 / 4%);
+  transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+
+.login-panel::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #60a5fa, #2563eb 45%, #818cf8);
+  content: "";
+}
+
+.login-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.dark .login-eyebrow {
+  color: #93c5fd;
+}
+
+.login-role-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.15;
+}
+
+.login-role-tab[aria-selected="true"] {
+  box-shadow: 0 3px 12px rgb(37 99 235 / 14%);
+}
+
+.login-role-tab:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.login-input {
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease), background-color .18s var(--ease);
+}
+
+.login-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 12%);
+}
+
+.login-submit {
+  background-image: linear-gradient(110deg, #2563eb, #1d4ed8 55%, #4338ca);
+  box-shadow: 0 8px 18px rgb(37 99 235 / 22%);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
+}
+
+.login-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 11px 24px rgb(37 99 235 / 28%);
+  transform: translateY(-1px);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(0) scale(.99);
+}
+
+.login-hero {
+  box-shadow: 0 24px 70px rgb(30 64 175 / 12%), 0 2px 8px rgb(15 23 42 / 4%);
+}
+
+.login-hero-image {
+  transition: transform .8s var(--ease);
+}
+
+.login-hero:hover .login-hero-image {
+  transform: scale(1.035);
+}
+
+.login-hero-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgb(15 23 42 / 28%);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.login-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.login-feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #93c5fd;
+  box-shadow: 0 0 10px rgb(147 197 253 / 90%);
+}
+
 @layer base {
   html,
   body {

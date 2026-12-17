@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { signInWithPopup, type User as FirebaseUser } from 'firebase/auth';
 import {
+  BookOpenCheck,
+  Building2,
   Cloud,
+  GraduationCap,
   KeyRound,
   Lock,
   Phone,
   ShieldCheck,
+  Sparkles,
   UserRound,
+  UsersRound,
 } from 'lucide-react';
 import { auth, googleProvider } from '../firebase.ts';
 import { apiRequest } from '../lib/api.ts';
@@ -213,17 +218,20 @@ export function LoginScreen({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col page">
-      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col page login-stage">
+      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3 login-header">
         <div className="flex items-center gap-3">
-          <img
-            src="/pwa-192x192.png"
-            alt="شعار مدرستي"
-            className="w-10 h-10 rounded-xl shadow-sm"
-          />
-          <span className="text-xl font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
-            مدرستي
-          </span>
+          <div className="login-brand-mark">
+            <img src="/pwa-192x192.png" alt="شعار مدرستي" />
+          </div>
+          <div className="min-w-0">
+            <span className="block text-xl font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              مدرستي
+            </span>
+            <span className="hidden sm:block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              منظومة المدرسة في مكان واحد
+            </span>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <PWAInstallButton compact />
@@ -233,9 +241,13 @@ export function LoginScreen({
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-8 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <section className="lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <section className="lg:col-span-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between login-panel">
             <div>
-              <div className="space-y-1.5 mb-6">
+              <div className="space-y-2 mb-6">
+                <span className="login-eyebrow">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  بوابتك التعليمية
+                </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
                   تسجيل الدخول
                 </h1>
@@ -252,32 +264,36 @@ export function LoginScreen({
               >
                 {(
                   [
-                    { id: 'student', label: 'طالب' },
-                    { id: 'parent', label: 'ولي أمر' },
-                    { id: 'teacher', label: 'معلم' },
-                    { id: 'admin', label: 'الإدارة' },
+                    { id: 'student', label: 'طالب', icon: GraduationCap },
+                    { id: 'parent', label: 'ولي أمر', icon: UsersRound },
+                    { id: 'teacher', label: 'معلم', icon: BookOpenCheck },
+                    { id: 'admin', label: 'الإدارة', icon: Building2 },
                   ] as const
-                ).map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === tab.id}
-                    onClick={() => {
-                      setMode(tab.id);
-                      setError('');
-                      setUsername('');
-                      setSecret('');
-                    }}
-                    className={`btn min-h-[48px] px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all whitespace-nowrap ${
-                      mode === tab.id
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+                ).map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === tab.id}
+                      onClick={() => {
+                        setMode(tab.id);
+                        setError('');
+                        setUsername('');
+                        setSecret('');
+                      }}
+                      className={`btn login-role-tab min-h-[62px] px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all whitespace-nowrap ${
+                        mode === tab.id
+                          ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               {error && (
@@ -367,7 +383,7 @@ export function LoginScreen({
                                   ? 'alnoor_admin'
                                   : 'platform_admin'
                         }
-                        className="w-full min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pr-11 pl-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        className="login-input w-full min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pr-11 pl-4 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                       />
                     </div>
                   </div>
@@ -405,7 +421,7 @@ export function LoginScreen({
                               ? 'P7N4X9Q2'
                               : '••••••••'
                         }
-                        className="w-full min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pr-11 pl-4 font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        className="login-input w-full min-h-[48px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pr-11 pl-4 font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                       />
                     </div>
                   </div>
@@ -413,7 +429,7 @@ export function LoginScreen({
                   <button
                     type="submit"
                     disabled={loading || googleLoading}
-                    className="btn w-full min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm disabled:opacity-60"
+                    className="btn login-submit w-full min-h-[50px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-sm disabled:opacity-60"
                   >
                     {loading
                       ? 'جاري التحقق...'
@@ -463,20 +479,32 @@ export function LoginScreen({
             </div>
           </section>
 
-          <aside className="lg:col-span-6 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hidden sm:flex flex-col">
+          <aside className="lg:col-span-6 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hidden sm:flex flex-col login-hero">
             <div className="relative flex-1 min-h-[260px]">
               <ImageWithFallback
                 src="/src/assets/images/school_campus_banner_1797298604453.jpg"
                 alt="المدرسة"
-                className="w-full h-full object-cover"
+                className="login-hero-image w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent flex flex-col justify-end p-8 text-white">
+                <span className="login-hero-badge">
+                  <Sparkles className="w-4 h-4" />
+                  منظومة تعليمية متكاملة
+                </span>
                 <h2 className="text-2xl font-extrabold leading-snug">
                   إدارة مدرسية ذكية وتواصل فوري من الجوال
                 </h2>
                 <p className="mt-2 text-sm text-slate-200 leading-relaxed">
                   متابعة الدرجات والواجبات والحضور والسلوك وكشوف الدرجات PDF في تجربة تطبيق سريعة وآمنة.
                 </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {['الدرجات', 'الواجبات', 'الحضور', 'التواصل'].map((feature) => (
+                    <span key={feature} className="login-feature-chip">
+                      <span className="login-feature-dot" />
+                      {feature}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </aside>
