@@ -1,0 +1,8 @@
+{
+  "name": "مدرستي",
+  "description": "منصة مدرستي لإدارة التواصل المدرسي بين الإدارة والمعلمين والطلاب وأولياء الأمور",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

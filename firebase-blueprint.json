@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Verified administrator marker used to enforce admin-only privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin marker was created."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SchoolVault": {
+      "title": "SchoolVault",
+      "description": "Root metadata document for a persistent school backup vault owned by an authenticated administrator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified owner email.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "vaultKey": {
+          "type": "string",
+          "description": "Hex encryption key used to protect saved credential cards at rest.",
+          "minLength": 16,
+          "maxLength": 256
+        },
+        "revision": {
+          "type": "number",
+          "description": "Monotonic sync revision counter."
+        },
+        "schoolCount": {
+          "type": "number",
+          "description": "Total schools stored in this vault."
+        },
+        "userCount": {
+          "type": "number",
+          "description": "Total users stored in this vault."
+        },
+        "recordCount": {
+          "type": "number",
+          "description": "Total synced item documents in the items subcollection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerEmail",
+        "vaultKey",
+        "revision",
+        "schoolCount",
+        "userCount",
+        "recordCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Individual native-map school entity record persisted inside a school vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent vault.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "description": "Entity collection type.",
+          "enum": [
+            "school",
+            "user",
+            "class",
+            "section",
+            "post",
+            "savedPost",
+            "homeworkSubmission",
+            "homeworkCheck",
+            "readReceipt",
+            "exam",
+            "calendarEvent",
+            "poll",
+            "libraryFile",
+            "grade",
+            "gradeAuditLog",
+            "attendance",
+            "behaviorNote",
+            "directMessage",
+            "schedule",
+            "notification",
+            "tuitionAccount",
+            "tuitionPayment",
+            "tuitionDiscount"
+          ],
+          "maxLength": 40
+        },
+        "recordId": {
+          "type": "string",
+          "description": "Original application record identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Native structured Firestore map holding the record properties (including encrypted credential copies for admin recovery)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": ["ownerId", "kind", "recordId", "payload", "createdAt", "updatedAt"]
+    },
+    "SchoolDoc": {
+      "title": "SchoolDoc",
+      "description": "Live synchronized school workspace root metadata document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "revision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "revision", "createdAt", "updatedAt"]
+    },
+    "SchoolMember": {
+      "title": "SchoolMember",
+      "description": "Role-based access membership document linking an authenticated user to a school and optional studentId.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["school_admin", "teacher", "accountant", "parent", "student"]
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "schoolId", "role", "createdAt", "updatedAt"]
+    },
+    "SchoolRecord": {
+      "title": "SchoolRecord",
+      "description": "Live synchronized school record scoped by role and student.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "school",
+            "user",
+            "class",
+            "section",
+            "post",
+            "savedPost",
+            "homeworkSubmission",
+            "homeworkCheck",
+            "readReceipt",
+            "exam",
+            "calendarEvent",
+            "poll",
+            "libraryFile",
+            "grade",
+            "gradeAuditLog",
+            "attendance",
+            "behaviorNote",
+            "directMessage",
+            "schedule",
+            "notification",
+            "tuitionAccount",
+            "tuitionPayment",
+            "tuitionDiscount"
+          ],
+          "maxLength": 40
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["schoolId", "ownerId", "authorId", "kind", "recordId", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Verified platform administrator marker documents."
+    },
+    "/vaults/{vaultId}": {
+      "schema": { "$ref": "#/entities/SchoolVault" },
+      "description": "School persistent backup vaults owned by verified school/platform admins."
+    },
+    "/vaults/{vaultId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Persistent native-map records inside an administrator's school vault."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolDoc" },
+      "description": "Live synchronized school metadata document."
+    },
+    "/schools/{schoolId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/SchoolMember" },
+      "description": "Role-based access membership documents."
+    },
+    "/schools/{schoolId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Role-protected live synchronized school data records."
+    }
+  }
+}

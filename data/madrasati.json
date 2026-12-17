@@ -1,0 +1,1318 @@
+{
+  "vaultKey": "60ffc43722b02e8f3a78e0d5de8309fcc43ad8f860f122b671e3abc89c5808a2",
+  "revision": 87,
+  "hasUserChanges": true,
+  "schools": [
+    {
+      "id": "school_94bb65587216",
+      "name": "Mm1",
+      "city": "Kirkuk",
+      "status": "active",
+      "logoUrl": "/src/assets/images/school_emblem_icon_1797298603715.jpg",
+      "createdAt": "2026-12-15T17:57:43.903Z"
+    },
+    {
+      "id": "school_alnoor",
+      "name": "مدرسة النور النموذجية",
+      "city": "الرياض",
+      "status": "active",
+      "logoUrl": "/src/assets/images/school_emblem_icon_1797298603715.jpg",
+      "createdAt": "2026-12-08T17:57:05.790Z"
+    },
+    {
+      "id": "school_future",
+      "name": "مدرسة المستقبل الأهلية",
+      "city": "جدة",
+      "status": "active",
+      "logoUrl": "/src/assets/images/school_emblem_icon_1797298603715.jpg",
+      "createdAt": "2026-12-12T05:57:05.790Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr_platform_admin",
+      "schoolId": null,
+      "role": "platform_admin",
+      "name": "إدارة المنصة",
+      "username": "platform_admin",
+      "passwordHash": "b62e35e27ea9a3bf1cb8ec287142cc8a:0763bab4bb84c464947fc8f43ab68f958d2c9d7220bfda91fbe13d9486a2f45769cabea862f3322ceaaab98c9f8064f51b7e7a610a54f530f95e839f11ff66f2",
+      "isActive": true,
+      "createdAt": "2026-12-08T17:57:05.790Z"
+    },
+    {
+      "id": "usr_alnoor_admin",
+      "schoolId": "school_alnoor",
+      "role": "school_admin",
+      "name": "أ. خالد العتيبي",
+      "username": "alnoor_admin",
+      "passwordHash": "7420abad1e0832f8c278e30075f634f4:dbf39f08b657aca16303f528538b982333f3622f849fff7254e658d012aef50725baa0c73a33a381ac2ed96c670cdf7890e21bbafb04c546fb0fc84e4acd68a4",
+      "issuedCodeEnc": "df83ffcc3ffc4c8115084f5b:1edd4cbad598c9296d6cfdff6ef34fba:590d8c8ff3441a47e5910e",
+      "isActive": true,
+      "createdAt": "2026-12-08T20:57:05.790Z"
+    },
+    {
+      "id": "usr_future_admin",
+      "schoolId": "school_future",
+      "role": "school_admin",
+      "name": "أ. فيصل الزهراني",
+      "username": "future_admin",
+      "passwordHash": "cd25982f08ee0a0fc8288f0db1af4756:9fecb688b4dea3b590e5a6e8d258f9838e8fe5879b465de74fc63b5b9b20fb12435679eac6082589681707bb886f66884dc8c6149506285d00fa516eaec4e179",
+      "issuedCodeEnc": "8900b81447a368affd48c531:5f9d3c922eac4c58ed5978d5b3d64e20:8010f4916f9611ea54c7eb",
+      "isActive": true,
+      "createdAt": "2026-12-12T08:17:05.790Z"
+    },
+    {
+      "id": "usr_teacher_sara",
+      "schoolId": "school_alnoor",
+      "role": "teacher",
+      "name": "أ. سارة الحربي",
+      "username": "t_sara",
+      "passwordHash": "486d0f9720d730843f910846d1c6378c:08e3b1a1456ce74b0679dc408855e3c2c44d58f70976fbc048fdcbb78b56d7981c20a7779d2181ee6e8642ec3912c7a52bcc5720b0b341f0efa40373a7cf0aa6",
+      "issuedCodeEnc": "4aedc57042f8e2437141edb5:18dafa701767751257a078d1c87851c7:5237ff2838f8f538b46f1733",
+      "teacherClassIds": [
+        "cls_alnoor_5",
+        "cls_alnoor_6"
+      ],
+      "teacherSectionIds": [
+        "sec_alnoor_5a",
+        "sec_alnoor_5b",
+        "sec_alnoor_6a"
+      ],
+      "isActive": true,
+      "createdAt": "2026-12-10T04:37:05.790Z",
+      "teacherSubjects": [
+        "الرياضيات"
+      ]
+    },
+    {
+      "id": "usr_stu_ahmed",
+      "schoolId": "school_alnoor",
+      "role": "student",
+      "name": "أحمد محمد السالم",
+      "username": "ahmed.salem",
+      "passwordHash": "354734a01dd023cc44f645832b131219:b7b3c3d29b58ab9d20331ba3dbe52756e703b3813f8df1ca82c1c0b221862acb32d3505ac9bb8840436eb47ead6e7033105dd061896a975d806ae5b06c402c33",
+      "studentCodeHash": "c786cfd9c9588a343fd95cf898d0b196:cc5eed36a2623acb4d40394e39b00baab7976a2994e10d395a1c38597ade93f3d2c7b4950218de38a111b5d644e805021352ee0476630dee5f97485a397929b1",
+      "issuedCodeEnc": "0ff0c176e75693186c991c02:3b5a3615aaaec3b51bce01da3bbd250e:41f5e61c74118712",
+      "parentUsername": "p.ahmed.salem",
+      "parentCodeHash": "65f75e72bc8cdffa0cc471e6546e5591:3444fc607354541a3dbc1902f509d1285f42119bb102d613728e27c25d217b71c2905620cd76c973e949cef23c656fd1ce3af5cd4b62b4ba611f83620b8c176f",
+      "issuedParentCodeEnc": "711b208680b1c335a0d8f563:4c9fdaf711b0ce9364cb35d0b1ee9aaa:2004e6cd7f0ec1e9",
+      "studentNumber": "202601",
+      "studentPhone": "0551110001",
+      "parentPhone": "0509990001",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "isActive": true,
+      "createdAt": "2026-12-10T21:17:05.790Z"
+    },
+    {
+      "id": "usr_stu_lina",
+      "schoolId": "school_alnoor",
+      "role": "student",
+      "name": "لينا فهد الدوسري",
+      "username": "lina.fahad",
+      "passwordHash": "1aa5563aeb23664424e22e1fb227765a:a7f3ceb313d1a5caadd5a3f0c5fa2a262ee35248b5f078ec17648b6ceb595b2ad84ecad3003c2af79569e52200513006e1eac2e6d852a356326fc31f66ba293c",
+      "studentCodeHash": "250c44f5d4619c27d30d5cc2c99ef36c:a1ecdae6da5a798ce6f64761c3f4ff23fe243626cca5fd43886d144dd9ac67302754423251e193d9590f23bcd8d213a8f8fe4b22c8d788459acf214382d6ff25",
+      "issuedCodeEnc": "e7244cf7680fbaae1293641c:1b9cbb43d862dc6bae49abf849028c94:a127a0813ae8f4b7",
+      "parentUsername": "p.lina.fahad",
+      "parentCodeHash": "33be2d2a1858188990e8c3a961f3cf8f:377ff2f80956eca2785276798c76d9ff6e8ccc9c6cfd9c0a8724283479dd9b6fd437537f1228d9edeabd386555cad49d0c17be52138e479b915e00e68474f624",
+      "issuedParentCodeEnc": "48a73b1583182f7d0aebdb2d:02e5583285573f327e0a6cdd6ccd552c:8373c248ce4a7197",
+      "studentNumber": "202602",
+      "studentPhone": "0551110002",
+      "parentPhone": "0509990002",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "isActive": true,
+      "createdAt": "2026-12-10T22:57:05.790Z"
+    },
+    {
+      "id": "usr_stu_omar",
+      "schoolId": "school_alnoor",
+      "role": "student",
+      "name": "عمر عبدالله القحطاني",
+      "username": "omar.abdullah",
+      "passwordHash": "d9b1cc178cd207707d08742e783bcf02:04ff42fe1db94e962ee3fa72086a3662fb72049dd9bf614e679c8caf79f17beda7b7108d45c5d6dd325938162daa7e922b87de870178a9d82b3334018a0e2e9a",
+      "studentCodeHash": "dc2e8d7b3560497ca111f0d3d3595e95:2bfa0c9533ecbdda5a760f0a886bfc791ba2cd2727dcd79bb60ea6666c43b2ef4276087628091489d2c420df73282f4671dda4df996cbf4eeaf36973153074db",
+      "issuedCodeEnc": "2bc3bf5060bf4253ccf84993:4c4e63e38cb2c0ad9836fdbed0a4fea2:d6169e4fc7ab6fb3",
+      "parentUsername": "p.omar.abdullah",
+      "parentCodeHash": "9e937c8fec9ac848d9c75018d0e5e465:6c8343649bd97af7acd3a7eb23744331f806401bfb55fbaf6e4e633f7778330c31d23c6d838d6212eb04d688918660f42c166da0498b5a810685a487acc59ecb",
+      "issuedParentCodeEnc": "73333e77860bc13b7b3f794c:97a8fb018b6820d1dafa3b7ff532dc6d:4e00d25cd705c6b9",
+      "studentNumber": "202603",
+      "studentPhone": "0551110003",
+      "parentPhone": "0509990003",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5b",
+      "isActive": true,
+      "createdAt": "2026-12-11T00:37:05.790Z"
+    },
+    {
+      "id": "usr_stu_mariam",
+      "schoolId": "school_alnoor",
+      "role": "student",
+      "name": "مريم ناصر الشمري",
+      "username": "mariam.nasser",
+      "passwordHash": "b6fb0f2fdaec35c4c1989754de093e12:403e76f74a6f9554a936d9065301ed0dff90f8a721226608be5521f1cfea174fcb637d68f5b12aa9145b6ffbac37b1527792093fdb6c48790e6c63fa6025a834",
+      "studentCodeHash": "ad5932ae7432b631ae2f1bd3f49b8d74:e740daac06637a83750e3364ea7b87419b33c227cf34564ac8229aad01739da70c8a9be9f27afa418cc815207f4445a1b13f9561aecd032cd4193b1b8decfdf9",
+      "issuedCodeEnc": "5f3a65ae4cfde0972bdb5040:66af688904f3e4d2fbfb413f918ce12c:9722d636ee630642",
+      "parentUsername": "p.mariam.nasser",
+      "parentCodeHash": "5a80002d16b66c48e26bdfdd72526e2d:a6b16ccae287942ac0c9c3363d71d92470836953b5f107f4bf89823dca7d49c6e6c14c131f2865f34d79e05cb912030100bcebd04836eca62de2ae8e51095a0e",
+      "issuedParentCodeEnc": "ff047be8823a25e3192c8567:684a9e49a9e71e5526046051fd5badd1:e4153e57208b3e1f",
+      "studentNumber": "202604",
+      "studentPhone": "0551110004",
+      "parentPhone": "0509990004",
+      "classId": "cls_alnoor_6",
+      "sectionId": "sec_alnoor_6a",
+      "isActive": true,
+      "createdAt": "2026-12-11T02:17:05.790Z"
+    },
+    {
+      "id": "usr_stu_yousef",
+      "schoolId": "school_alnoor",
+      "role": "student",
+      "name": "يوسف طارق الغامدي",
+      "username": "yousef.tariq",
+      "passwordHash": "e95b1fff47e3a284b747664789c2b16d:0687e6e47322e4f007de4cdd321ff87e40fe7b54fa99a88f8e0a5061df7978017c71f50cd567b163963798e9f9532f65a57c653274f27e44a9821ea6c18b42a9",
+      "studentCodeHash": "bb26f0a050b7fa998428c921297b7190:133ac21aec1e4d97f2885f52f058af57a9489f3789c3e49ba236e4209a6a7d039386edee9e9acb8b7e4eeb0124150fb3bd0c6b1c5a89c094bfeab59bf63c2c41",
+      "issuedCodeEnc": "0297a49f375d0cc196abe5de:3227cf15a9ab56990e45f6eea34e82b6:5be3ffafd15082ad",
+      "parentUsername": "p.yousef.tariq",
+      "parentCodeHash": "7d3f129878108432bcb815b6442c2afd:292711365f773454370a6b80e6bab5688630f65c3168dc332429084c1ba3e2dbd4a026e59b6797558131de13be556258992ee0048da19ffb5987680a3f79531e",
+      "issuedParentCodeEnc": "51f5d62e39e6f5489507d0b0:be33976583a34fa8b869e6c2167b15c3:583ad5e729abe396",
+      "studentNumber": "202605",
+      "studentPhone": "0551110005",
+      "parentPhone": "0509990005",
+      "classId": "cls_alnoor_6",
+      "sectionId": "sec_alnoor_6a",
+      "isActive": true,
+      "createdAt": "2026-12-11T03:57:05.790Z"
+    },
+    {
+      "id": "usr_stu_ziad_future",
+      "schoolId": "school_future",
+      "role": "student",
+      "name": "زياد ماجد الحازمي",
+      "username": "ziad.future",
+      "passwordHash": "5e2dc06457721dba04b35b6de844f1d6:1a4f911577bd4eed47e16592fcada3aa6c6ae99077af2b54eb3c896912475b84afa41f77c6149cef94a4c25a015398bde3d99d1042b7b0d01041cc677c9779dd",
+      "studentCodeHash": "7d09d1a51075bc8afda4c944385bb6ba:1dc8ef8db4aacc4f2b6a304f94bd6dedcde66690f30d7ea28f3406b32b2bc46bf45955093236380a3e154992a9ce94d7ee7b22a7e113df8f8245daace774dbfc",
+      "issuedCodeEnc": "cf1f825d8c6100e2c5f56336:741a3dd1f5517628d3fe9b4278672b66:8a4ea0180c9cf712",
+      "parentUsername": "p.ziad.future",
+      "parentCodeHash": "bb363da76a5cfd0f68764b7b3ad8a1f9:3f9192a912b6b622367a1d3446b94ce20cd354bd55fdf18f8c069f276c74fba2cb17abcd05e2a3e106e4c7df768a249af99400c424cec1f638e9f22059b0457b",
+      "issuedParentCodeEnc": "2b3bebd3644c6d6105b32e0a:162ad6aafcf69ac04472ac80885eaaea:6dc074005a10ec5c",
+      "studentNumber": "202699",
+      "studentPhone": "0558880099",
+      "parentPhone": "0508880099",
+      "classId": "cls_future_4",
+      "sectionId": "sec_future_4a",
+      "isActive": true,
+      "createdAt": "2026-12-12T23:17:05.790Z"
+    },
+    {
+      "id": "usr_547edb41b015",
+      "schoolId": "school_94bb65587216",
+      "role": "school_admin",
+      "name": "J",
+      "username": "a1",
+      "passwordHash": "c86c77563ea8f031ab6c823415fefcb7:46d28297c6fb900ec99bcc694248a0d65eb1d05dd52e74b48b9c43241f0118ebe63b62c7dcb202d015766587da77d8e8809f69798374662da8cee6294da121c5",
+      "issuedCodeEnc": "da073ab0175b87ea7e9b0073:d63d10edfb2b4cdf604519bce82eff38:0d6f5bb62db3",
+      "isActive": true,
+      "createdAt": "2026-12-15T17:58:06.001Z"
+    },
+    {
+      "id": "usr_9d9299e3d173",
+      "schoolId": "school_94bb65587216",
+      "role": "student",
+      "name": "احمد",
+      "username": "stu.883",
+      "passwordHash": "7a4e730243a9a6e3799a3f8c7ad64e68:812162fbd2e95ca96ed0bfcacd06bd2b1e191c68c343754bd7e29980a0d8abfa3884c5a4bfa9e96f5e7e9b7afb7d2cc6fdd4d3e8fcccfac88e4f679343598e8b",
+      "studentCodeHash": "930b90d1dc35c79ab70b3fad482c55f6:3ad77dab635a670dc6d2879c24e2cc0770c01805ec5f29d99409b08272ec46565f007f92d7703df01611b5705f50df97d0cd305a81abde81b3814e1deebc45ea",
+      "issuedCodeEnc": "5ead0dcb210afcd22d71bc80:7eea09c19cb41e1ca5b851c481cb7a77:1ff0be08c27fdb5d",
+      "parentUsername": "p.stu.883",
+      "parentCodeHash": "c1a87508e8da80effb4d2023a024a5e1:dc8a3549885b8e91d1c835e50b0c7d07a15ea059ae4f8e292d68e9a35f045cabeb8ef5e9927d7db6999497d8d08c84f83a22ff5fb14e85dc8568b4c386d1685b",
+      "issuedParentCodeEnc": "84195821530b4189e948c791:38894f52fceb65da37486154aac8fc2d:5c9e5931e9f19402",
+      "studentNumber": "202601",
+      "classId": "cls_e85442678d9f",
+      "sectionId": "sec_a9a8ccc3c577",
+      "isActive": true,
+      "createdAt": "2026-12-15T18:00:32.915Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls_alnoor_5",
+      "schoolId": "school_alnoor",
+      "name": "الصف الخامس الابتدائي",
+      "order": 5,
+      "color": "blue",
+      "createdAt": "2026-12-09T11:57:05.790Z",
+      "annualFee": 12000,
+      "feeLockedAt": "2026-12-09T11:57:05.790Z"
+    },
+    {
+      "id": "cls_alnoor_6",
+      "schoolId": "school_alnoor",
+      "name": "الصف السادس الابتدائي",
+      "order": 6,
+      "color": "emerald",
+      "createdAt": "2026-12-09T13:37:05.790Z",
+      "annualFee": 13500,
+      "feeLockedAt": "2026-12-09T13:37:05.790Z"
+    },
+    {
+      "id": "cls_future_4",
+      "schoolId": "school_future",
+      "name": "الصف الرابع الابتدائي",
+      "order": 4,
+      "color": "violet",
+      "createdAt": "2026-12-12T14:57:05.790Z"
+    },
+    {
+      "id": "cls_e85442678d9f",
+      "schoolId": "school_94bb65587216",
+      "name": "رابع علمي",
+      "order": 1,
+      "color": "orange",
+      "createdAt": "2026-12-15T17:59:35.429Z"
+    },
+    {
+      "id": "cls_af2fa1625766",
+      "schoolId": "school_94bb65587216",
+      "name": "رابع ادبي",
+      "order": 2,
+      "color": "emerald",
+      "createdAt": "2026-12-15T17:59:52.042Z"
+    },
+    {
+      "id": "cls_9f1c731aa75e",
+      "schoolId": "school_alnoor",
+      "name": "صف اختبار الأقساط",
+      "order": 3,
+      "color": "blue",
+      "createdAt": "2026-12-17T11:14:58.423Z"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec_alnoor_5a",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "name": "شعبة أ",
+      "createdAt": "2026-12-09T15:17:05.790Z",
+      "color": "teal"
+    },
+    {
+      "id": "sec_alnoor_5b",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "name": "شعبة ب",
+      "createdAt": "2026-12-09T16:57:05.790Z",
+      "color": "amber"
+    },
+    {
+      "id": "sec_alnoor_6a",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_6",
+      "name": "شعبة أ",
+      "createdAt": "2026-12-09T18:37:05.790Z",
+      "color": "indigo"
+    },
+    {
+      "id": "sec_future_4a",
+      "schoolId": "school_future",
+      "classId": "cls_future_4",
+      "name": "شعبة أ",
+      "createdAt": "2026-12-12T16:37:05.790Z",
+      "color": "rose"
+    },
+    {
+      "id": "sec_a9a8ccc3c577",
+      "schoolId": "school_94bb65587216",
+      "classId": "cls_e85442678d9f",
+      "name": "ب",
+      "createdAt": "2026-12-15T18:00:00.611Z",
+      "color": "blue"
+    },
+    {
+      "id": "sec_6fa9210472de",
+      "schoolId": "school_94bb65587216",
+      "classId": "cls_e85442678d9f",
+      "name": "ح",
+      "createdAt": "2026-12-15T18:00:10.794Z",
+      "color": "emerald"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post_math_hw_5",
+      "schoolId": "school_alnoor",
+      "authorId": "usr_teacher_sara",
+      "authorName": "أ. سارة الحربي",
+      "authorRole": "teacher",
+      "type": "homework",
+      "title": "واجب الهندسة: أنواع المثلثات وقياس الزوايا",
+      "body": "أعزائي طلاب وطالبات الصف الخامس، يرجى حل التمارين من رقم 1 إلى 6 في كراسة الرياضيات صفحة 48 حول تصنيف المثلثات حسب أطوال أضلاعها وقياس زواياها.\n\nتأكدوا من استخدام المسطرة والمنقلة لرسم المثلث القائم والمثلث المنفرج الزاوية بدقة، مع كتابة خطوات الحل كاملة بخط واضح ومرتب.",
+      "subject": "الرياضيات",
+      "dueDate": "2026-12-18",
+      "targetScope": "class",
+      "targetClassId": "cls_alnoor_5",
+      "images": [
+        "/src/assets/images/math_homework_desk_1797298604197.jpg"
+      ],
+      "createdAt": "2026-12-15T15:57:05.790Z"
+    },
+    {
+      "id": "post_welcome_alnoor",
+      "schoolId": "school_alnoor",
+      "authorId": "usr_alnoor_admin",
+      "authorName": "أ. خالد العتيبي",
+      "authorRole": "school_admin",
+      "type": "announcement",
+      "title": "انطلاق الفصل الدراسي الجديد واستقبال الطلاب",
+      "body": "يسر إدارة مدرسة النور النموذجية أن ترحب بأبنائنا الطلاب وبأولياء الأمور الكرام مع بداية الفصل الدراسي الجديد. نأمل الالتزام بالحضور قبل الطابور الصباحي الساعة السابعة صباحاً، وإحضار الكتب المدرسية وفق الجدول الأسبوعي المعتمد في حساب الطالب.",
+      "targetScope": "school",
+      "images": [
+        "/src/assets/images/school_campus_banner_1797298604453.jpg"
+      ],
+      "createdAt": "2026-12-15T05:57:05.790Z"
+    }
+  ],
+  "savedPosts": [],
+  "homeworkSubmissions": [
+    {
+      "id": "hsub_lina_1",
+      "schoolId": "school_alnoor",
+      "postId": "post_math_hw_5",
+      "studentId": "usr_stu_lina",
+      "studentName": "لينا فهد الدوسري",
+      "studentNumber": "202602",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "fileUrl": "/src/assets/images/math_homework_desk_1797298604197.jpg",
+      "fileName": "حل_واجب_المثلثات_لينا.jpg",
+      "mimeType": "image/jpeg",
+      "note": "تم رسم المثلثات بالمسطرة والمنقلة وحل التمارين 1 إلى 6.",
+      "status": "graded",
+      "grade": 10,
+      "maxScore": 10,
+      "teacherNote": "عمل متقن ومرتب جداً يا لينا، أحسنتِ!",
+      "submittedAt": "2026-12-15T16:27:05.790Z",
+      "gradedAt": "2026-12-15T17:12:05.790Z",
+      "gradedBy": "أ. سارة الحربي"
+    }
+  ],
+  "readReceipts": [
+    {
+      "id": "rr_1",
+      "schoolId": "school_alnoor",
+      "itemType": "post",
+      "itemId": "post_welcome_alnoor",
+      "studentId": "usr_stu_lina",
+      "readerRole": "parent",
+      "readAt": "2026-12-15T12:57:05.790Z"
+    }
+  ],
+  "exams": [
+    {
+      "id": "exm_math_5",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "subject": "الرياضيات",
+      "title": "اختبار الوحدة الثالثة: الهندسة والقياس",
+      "date": "2026-12-16",
+      "time": "08:30",
+      "notes": "إحضار المسطرة والمنقلة",
+      "createdById": "usr_teacher_sara",
+      "createdByName": "أ. سارة الحربي",
+      "createdAt": "2026-12-14T21:57:05.790Z"
+    },
+    {
+      "id": "exm_sci_5",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "subject": "العلوم",
+      "title": "اختبار الفصل: المادة والطاقة",
+      "date": "2026-12-19",
+      "time": "09:15",
+      "notes": "مراجعة ملخص الوحدة في مكتبة الملفات",
+      "createdById": "usr_alnoor_admin",
+      "createdByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-15T04:37:05.790Z"
+    },
+    {
+      "id": "exm_math_6",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_6",
+      "subject": "الرياضيات",
+      "title": "اختبار الكسور والنسب المئوية",
+      "date": "2026-12-19",
+      "time": "08:30",
+      "createdById": "usr_teacher_sara",
+      "createdByName": "أ. سارة الحربي",
+      "createdAt": "2026-12-15T06:17:05.790Z"
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": "cal_1",
+      "schoolId": "school_alnoor",
+      "title": "يوم النشاط العلمي والمختبرات المفتوحة",
+      "date": "2026-12-16",
+      "category": "activity",
+      "description": "معرض تجارب العلوم لطلاب الصفين الخامس والسادس في الساحة الداخلية.",
+      "createdById": "usr_alnoor_admin",
+      "createdByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-14T01:57:05.790Z"
+    },
+    {
+      "id": "cal_2",
+      "schoolId": "school_alnoor",
+      "title": "إجازة منتصف الفصل الدراسي",
+      "date": "2026-12-22",
+      "category": "holiday",
+      "description": "عطلة رسمية لجميع طلاب ومنسوبي المدرسة.",
+      "createdById": "usr_alnoor_admin",
+      "createdByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-14T03:37:05.790Z"
+    },
+    {
+      "id": "cal_3",
+      "schoolId": "school_alnoor",
+      "title": "لقاء أولياء الأمور والمعلمين",
+      "date": "2026-12-19",
+      "category": "event",
+      "description": "استقبال أولياء الأمور لمناقشة المستوى الدراسي من 4:00 إلى 6:00 مساءً.",
+      "createdById": "usr_alnoor_admin",
+      "createdByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-14T05:17:05.790Z"
+    }
+  ],
+  "polls": [
+    {
+      "id": "poll_1",
+      "schoolId": "school_alnoor",
+      "authorId": "usr_alnoor_admin",
+      "authorName": "أ. خالد العتيبي",
+      "question": "ما هو الموعد الأنسب برأيكم لإقامة الرحلة العلمية المدرسية هذا الشهر؟",
+      "options": [
+        {
+          "id": "opt_1",
+          "label": "يوم الثلاثاء صباحاً",
+          "votes": 2
+        },
+        {
+          "id": "opt_2",
+          "label": "يوم الخميس صباحاً",
+          "votes": 1
+        },
+        {
+          "id": "opt_3",
+          "label": "يوم السبت (نشاط عائلي)",
+          "votes": 0
+        }
+      ],
+      "votesByStudent": {
+        "usr_stu_lina": "opt_1",
+        "usr_stu_omar": "opt_1",
+        "usr_stu_mariam": "opt_2"
+      },
+      "createdAt": "2026-12-14T16:57:05.790Z"
+    }
+  ],
+  "libraryFiles": [
+    {
+      "id": "lib_1",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "subject": "الرياضيات",
+      "title": "ملخص وحدة الهندسة والمثلثات (PDF)",
+      "description": "شرح مصور لأنواع المثلثات وطريقة استخدام المنقلة مع أمثلة محلولة.",
+      "fileUrl": "/api/uploads/11111111-1111-4111-8111-111111111111.pdf",
+      "fileName": "ملخص_الهندسة_الصف_الخامس.pdf",
+      "mimeType": "application/pdf",
+      "sizeBytes": 184200,
+      "uploadedById": "usr_teacher_sara",
+      "uploadedByName": "أ. سارة الحربي",
+      "createdAt": "2026-12-14T23:37:05.790Z"
+    },
+    {
+      "id": "lib_2",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "subject": "العلوم",
+      "title": "مراجعة وحدة المادة والطاقة",
+      "description": "بطاقات مراجعة شاملة قبل اختبار العلوم القادم.",
+      "fileUrl": "/api/uploads/22222222-2222-4222-8222-222222222222.pdf",
+      "fileName": "مراجعة_العلوم_الخامس.pdf",
+      "mimeType": "application/pdf",
+      "sizeBytes": 142500,
+      "uploadedById": "usr_alnoor_admin",
+      "uploadedByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-15T02:07:05.790Z"
+    }
+  ],
+  "grades": [
+    {
+      "id": "grd_0038c93b8ce5",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_313a1676e3e5",
+      "subject": "العلوم",
+      "examType": "اختبار E2E",
+      "score": 19,
+      "maxScore": 20,
+      "date": "2026-12-15",
+      "createdAt": "2026-12-15T18:16:24.079Z",
+      "updatedAt": "2026-12-15T18:16:24.079Z"
+    },
+    {
+      "id": "grd_67e8eb7e9b6f",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_e5062782be37",
+      "subject": "العلوم",
+      "examType": "اختبار E2E",
+      "score": 19,
+      "maxScore": 20,
+      "date": "2026-12-15",
+      "createdAt": "2026-12-15T18:16:04.481Z",
+      "updatedAt": "2026-12-15T18:16:04.481Z"
+    },
+    {
+      "id": "grd_ahmed_math_0",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_teacher_sara",
+      "subject": "الرياضيات",
+      "examType": "تشخيصي بداية الفصل",
+      "score": 14,
+      "maxScore": 20,
+      "date": "2026-11-25",
+      "notes": "بداية جيدة ويحتاج تركيزاً في الكسور",
+      "createdAt": "2026-11-26T07:17:05.790Z",
+      "updatedAt": "2026-11-26T07:17:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_math_1",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_teacher_sara",
+      "subject": "الرياضيات",
+      "examType": "نشاط تطبيقي",
+      "score": 16,
+      "maxScore": 20,
+      "date": "2026-12-05",
+      "notes": "تحسن ملحوظ",
+      "createdAt": "2026-12-06T00:37:05.790Z",
+      "updatedAt": "2026-12-06T00:37:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_math",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_teacher_sara",
+      "subject": "الرياضيات",
+      "examType": "اختبار قصير 1",
+      "score": 18,
+      "maxScore": 20,
+      "date": "2026-12-14",
+      "notes": "ممتاز في حل مسائل الزوايا",
+      "createdAt": "2026-12-14T18:37:05.790Z",
+      "updatedAt": "2026-12-14T18:37:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_sci_0",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_teacher_sara",
+      "subject": "العلوم",
+      "examType": "اختبار قصير 1",
+      "score": 8,
+      "maxScore": 10,
+      "date": "2026-12-05",
+      "createdAt": "2026-12-06T17:17:05.790Z",
+      "updatedAt": "2026-12-06T17:17:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_science",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_teacher_sara",
+      "subject": "العلوم",
+      "examType": "نشاط عملي",
+      "score": 9.5,
+      "maxScore": 10,
+      "date": "2026-12-15",
+      "notes": "مشاركة متميزة في المختبر",
+      "createdAt": "2026-12-15T12:57:05.790Z",
+      "updatedAt": "2026-12-15T12:57:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_arabic_0",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_alnoor_admin",
+      "subject": "اللغة العربية",
+      "examType": "إملاء وقراءة",
+      "score": 24,
+      "maxScore": 30,
+      "date": "2026-11-25",
+      "createdAt": "2026-11-26T23:57:05.790Z",
+      "updatedAt": "2026-11-26T23:57:05.790Z"
+    },
+    {
+      "id": "grd_ahmed_arabic",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "teacherId": "usr_alnoor_admin",
+      "subject": "اللغة العربية",
+      "examType": "اختبار منتصف الفصل",
+      "score": 27,
+      "maxScore": 30,
+      "date": "2026-12-13",
+      "notes": "خط جميل وإملاء سليم",
+      "createdAt": "2026-12-14T05:17:05.790Z",
+      "updatedAt": "2026-12-14T05:17:05.790Z"
+    },
+    {
+      "id": "grd_lina_math",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_lina",
+      "teacherId": "usr_teacher_sara",
+      "subject": "الرياضيات",
+      "examType": "اختبار قصير 1",
+      "score": 20,
+      "maxScore": 20,
+      "date": "2026-12-14",
+      "notes": "درجة كاملة ما شاء الله",
+      "createdAt": "2026-12-14T18:57:05.790Z",
+      "updatedAt": "2026-12-14T18:57:05.790Z"
+    },
+    {
+      "id": "grd_mariam_arabic",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_mariam",
+      "teacherId": "usr_teacher_sara",
+      "subject": "الرياضيات",
+      "examType": "اختبار منتصف الفصل",
+      "score": 27,
+      "maxScore": 30,
+      "date": "2026-12-14",
+      "createdAt": "2026-12-14T20:17:05.790Z",
+      "updatedAt": "2026-12-14T20:17:05.790Z"
+    }
+  ],
+  "gradeAuditLogs": [
+    {
+      "id": "alog_2b184a36d52e",
+      "schoolId": "school_alnoor",
+      "gradeId": "grd_cc6704c2b1ea",
+      "studentId": "usr_e3bb38e991be",
+      "studentName": "طالب اختبار الاستمرارية",
+      "subject": "الرياضيات",
+      "action": "create",
+      "actorId": "usr_alnoor_admin",
+      "actorName": "أ. خالد العتيبي",
+      "actorRole": "school_admin",
+      "newValue": "19 / 20 (اختبار تجريبي)",
+      "timestamp": "2026-12-17T11:14:52.344Z"
+    },
+    {
+      "id": "alog_7d4b2cd71066",
+      "schoolId": "school_alnoor",
+      "gradeId": "grd_0038c93b8ce5",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "subject": "العلوم",
+      "action": "create",
+      "actorId": "usr_313a1676e3e5",
+      "actorName": "أ. اختبار العلوم",
+      "actorRole": "teacher",
+      "newValue": "19 / 20 (اختبار E2E)",
+      "timestamp": "2026-12-15T18:16:24.079Z"
+    },
+    {
+      "id": "alog_2f58f5992be8",
+      "schoolId": "school_alnoor",
+      "gradeId": "grd_67e8eb7e9b6f",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "subject": "العلوم",
+      "action": "create",
+      "actorId": "usr_e5062782be37",
+      "actorName": "أ. اختبار العلوم",
+      "actorRole": "teacher",
+      "newValue": "19 / 20 (اختبار E2E)",
+      "timestamp": "2026-12-15T18:16:04.481Z"
+    },
+    {
+      "id": "alog_1",
+      "schoolId": "school_alnoor",
+      "gradeId": "grd_ahmed_math",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "subject": "الرياضيات",
+      "action": "create",
+      "actorId": "usr_teacher_sara",
+      "actorName": "أ. سارة الحربي",
+      "actorRole": "teacher",
+      "newValue": "18 / 20 (اختبار قصير 1)",
+      "timestamp": "2026-12-14T18:37:05.790Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_1",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "teacherId": "usr_alnoor_admin",
+      "date": "2026-12-13",
+      "status": "absent",
+      "notes": "غياب بعذر عائلي",
+      "createdAt": "2026-12-13T19:17:05.790Z",
+      "updatedAt": "2026-12-13T19:17:05.790Z",
+      "method": "manual"
+    },
+    {
+      "id": "att_2",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "teacherId": "usr_alnoor_admin",
+      "date": "2026-12-14",
+      "status": "present",
+      "createdAt": "2026-12-14T16:57:05.790Z",
+      "updatedAt": "2026-12-14T16:57:05.790Z",
+      "method": "manual"
+    },
+    {
+      "id": "att_3",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "teacherId": "usr_alnoor_admin",
+      "date": "2026-12-15",
+      "status": "present",
+      "createdAt": "2026-12-15T13:57:05.790Z",
+      "updatedAt": "2026-12-15T13:57:05.790Z",
+      "method": "manual"
+    },
+    {
+      "id": "att_4",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_lina",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5a",
+      "teacherId": "usr_alnoor_admin",
+      "date": "2026-12-15",
+      "status": "late",
+      "notes": "تأخر 10 دقائق عن الطابور",
+      "createdAt": "2026-12-15T13:57:05.790Z",
+      "updatedAt": "2026-12-15T13:57:05.790Z",
+      "method": "manual"
+    },
+    {
+      "id": "att_5",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_omar",
+      "classId": "cls_alnoor_5",
+      "sectionId": "sec_alnoor_5b",
+      "teacherId": "usr_alnoor_admin",
+      "date": "2026-12-15",
+      "status": "absent",
+      "notes": "غياب بعذر طبي",
+      "createdAt": "2026-12-15T13:57:05.790Z",
+      "updatedAt": "2026-12-15T13:57:05.790Z",
+      "method": "manual"
+    }
+  ],
+  "behaviorNotes": [
+    {
+      "id": "beh_1",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "authorId": "usr_alnoor_admin",
+      "authorName": "أ. خالد العتيبي",
+      "tag": "سلوك متميز",
+      "note": "ملتزم بالنظام داخل الفصل ومتعاون مع زملائه.",
+      "date": "2026-12-14",
+      "createdAt": "2026-12-14T23:37:05.790Z"
+    },
+    {
+      "id": "beh_2",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_omar",
+      "studentName": "عمر عبدالله القحطاني",
+      "authorId": "usr_alnoor_admin",
+      "authorName": "أ. خالد العتيبي",
+      "tag": "مشاغب",
+      "note": "تحدث أثناء شرح المعلم وتم توجيهه ودياً.",
+      "date": "2026-12-14",
+      "createdAt": "2026-12-15T00:27:05.790Z"
+    }
+  ],
+  "directMessages": [
+    {
+      "id": "msg_1",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "recipientType": "parent",
+      "senderId": "usr_alnoor_admin",
+      "senderName": "أ. خالد العتيبي",
+      "body": "ولي أمر الطالب أحمد حفظكم الله، نشكر لكم متابعتكم المستمرة لانتظام الطالب وحرصه على واجباته.",
+      "isRead": false,
+      "createdAt": "2026-12-15T11:17:05.790Z"
+    },
+    {
+      "id": "msg_2",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "studentName": "أحمد محمد السالم",
+      "recipientType": "student",
+      "senderId": "usr_alnoor_admin",
+      "senderName": "أ. خالد العتيبي",
+      "body": "أهلاً يا أحمد، أحسنت في نشاط العلوم اليوم! استمر على هذا التفوق.",
+      "isRead": false,
+      "createdAt": "2026-12-15T14:37:05.790Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "sch_1",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 0,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "الرياضيات",
+      "teacherName": "أ. سارة الحربي"
+    },
+    {
+      "id": "sch_2",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 0,
+      "periodIndex": 2,
+      "startTime": "08:20",
+      "endTime": "09:05",
+      "subject": "اللغة العربية",
+      "teacherName": "أ. عبدالله المنصور"
+    },
+    {
+      "id": "sch_3",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 0,
+      "periodIndex": 3,
+      "startTime": "09:25",
+      "endTime": "10:10",
+      "subject": "العلوم",
+      "teacherName": "أ. نورة الشهري"
+    },
+    {
+      "id": "sch_4",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 1,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "اللغة الإنجليزية",
+      "teacherName": "أ. ريم السبيعي"
+    },
+    {
+      "id": "sch_5",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 1,
+      "periodIndex": 2,
+      "startTime": "08:20",
+      "endTime": "09:05",
+      "subject": "الرياضيات",
+      "teacherName": "أ. سارة الحربي"
+    },
+    {
+      "id": "sch_6",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 2,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "التربية الإسلامية",
+      "teacherName": "أ. فهد المطيري"
+    },
+    {
+      "id": "sch_7",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 3,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "الدراسات الاجتماعية",
+      "teacherName": "أ. عبدالله المنصور"
+    },
+    {
+      "id": "sch_8",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_5",
+      "dayOfWeek": 4,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "الحاسب والمهارات الرقمية",
+      "teacherName": "أ. سارة الحربي"
+    },
+    {
+      "id": "sch_9",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_6",
+      "dayOfWeek": 0,
+      "periodIndex": 1,
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "subject": "العلوم",
+      "teacherName": "أ. نورة الشهري"
+    },
+    {
+      "id": "sch_10",
+      "schoolId": "school_alnoor",
+      "classId": "cls_alnoor_6",
+      "dayOfWeek": 0,
+      "periodIndex": 2,
+      "startTime": "08:20",
+      "endTime": "09:05",
+      "subject": "الرياضيات",
+      "teacherName": "أ. سارة الحربي"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "not_32d9ca4f87ce",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_omar",
+      "type": "exam",
+      "targetAudience": "both",
+      "title": "تذكير: امتحان الرياضيات غداً",
+      "message": "اختبار الوحدة الثالثة: الهندسة والقياس — الساعة 08:30 (إحضار المسطرة والمنقلة)",
+      "relatedId": "exam_rem_exm_math_5",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T19:24:02.112Z"
+    },
+    {
+      "id": "not_3ff7ba39d22d",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_lina",
+      "type": "exam",
+      "targetAudience": "both",
+      "title": "تذكير: امتحان الرياضيات غداً",
+      "message": "اختبار الوحدة الثالثة: الهندسة والقياس — الساعة 08:30 (إحضار المسطرة والمنقلة)",
+      "relatedId": "exam_rem_exm_math_5",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T19:24:02.112Z"
+    },
+    {
+      "id": "not_9b5da5e3958f",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "exam",
+      "targetAudience": "both",
+      "title": "تذكير: امتحان الرياضيات غداً",
+      "message": "اختبار الوحدة الثالثة: الهندسة والقياس — الساعة 08:30 (إحضار المسطرة والمنقلة)",
+      "relatedId": "exam_rem_exm_math_5",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T19:24:02.112Z"
+    },
+    {
+      "id": "not_096085dbed0b",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_lina",
+      "type": "homework",
+      "targetAudience": "both",
+      "title": "واجب جديد: الرياضيات",
+      "message": "أ. سارة الحربي: واجب اختبار مؤقت",
+      "relatedId": "post_e4798d77af7d",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T19:24:02.073Z"
+    },
+    {
+      "id": "not_d6c96deb2d02",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "homework",
+      "targetAudience": "both",
+      "title": "واجب جديد: الرياضيات",
+      "message": "أ. سارة الحربي: واجب اختبار مؤقت",
+      "relatedId": "post_e4798d77af7d",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T19:24:02.073Z"
+    },
+    {
+      "id": "not_1c9f58ec5469",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "grade",
+      "targetAudience": "both",
+      "title": "درجة جديدة في العلوم",
+      "message": "اختبار E2E: 19 من 20",
+      "relatedId": "grd_0038c93b8ce5",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T18:16:24.079Z"
+    },
+    {
+      "id": "not_7687e40ab1d9",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "grade",
+      "targetAudience": "both",
+      "title": "درجة جديدة في العلوم",
+      "message": "اختبار E2E: 19 من 20",
+      "relatedId": "grd_67e8eb7e9b6f",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T18:16:04.481Z"
+    },
+    {
+      "id": "not_1",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "homework",
+      "targetAudience": "both",
+      "title": "واجب جديد في الرياضيات",
+      "message": "نشرت أ. سارة الحربي واجب الهندسة: أنواع المثلثات وقياس الزوايا",
+      "relatedId": "post_math_hw_5",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T15:57:05.790Z"
+    },
+    {
+      "id": "not_2",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "grade",
+      "targetAudience": "both",
+      "title": "تم رصد درجة جديدة",
+      "message": "حصلت على 9.5 من 10 في العلوم (نشاط عملي)",
+      "relatedId": "grd_ahmed_science",
+      "isRead": false,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T12:57:05.790Z"
+    },
+    {
+      "id": "not_3",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "message",
+      "targetAudience": "student",
+      "title": "رسالة جديدة من إدارة المدرسة",
+      "message": "أهلاً يا أحمد، أحسنت في نشاط العلوم اليوم!",
+      "relatedId": "msg_2",
+      "isRead": false,
+      "parentIsRead": true,
+      "createdAt": "2026-12-15T14:37:05.790Z"
+    },
+    {
+      "id": "not_4",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "message",
+      "targetAudience": "parent",
+      "title": "رسالة موجهة لولي الأمر من إدارة المدرسة",
+      "message": "ولي أمر الطالب أحمد حفظكم الله، نشكر لكم متابعتكم المستمرة لانتظام الطالب.",
+      "relatedId": "msg_1",
+      "isRead": true,
+      "parentIsRead": false,
+      "createdAt": "2026-12-15T11:17:05.790Z"
+    },
+    {
+      "id": "not_5",
+      "schoolId": "school_alnoor",
+      "userId": "usr_stu_ahmed",
+      "type": "poll",
+      "targetAudience": "parent",
+      "title": "استبيان جديد لأولياء الأمور",
+      "message": "ما هو الموعد الأنسب برأيكم لإقامة الرحلة العلمية المدرسية هذا الشهر؟",
+      "relatedId": "poll_1",
+      "isRead": true,
+      "parentIsRead": false,
+      "createdAt": "2026-12-14T16:57:05.790Z"
+    }
+  ],
+  "tuitionAccounts": [
+    {
+      "id": "tua_ahmed",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "totalFee": 12000,
+      "notes": "خطة تقسيط على 3 دفعات",
+      "updatedAt": "2026-12-15T18:16:23.875Z",
+      "discountAmount": 0
+    },
+    {
+      "id": "tua_lina",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_lina",
+      "totalFee": 12000,
+      "notes": "سداد كامل مع خصم التفوق",
+      "updatedAt": "2026-12-13T15:57:05.790Z"
+    },
+    {
+      "id": "tua_omar",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_omar",
+      "totalFee": 12000,
+      "notes": "متأخر القسط الثاني",
+      "updatedAt": "2026-12-13T15:57:05.790Z"
+    },
+    {
+      "id": "tua_mariam",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_mariam",
+      "totalFee": 13500,
+      "notes": "رسوم الصف السادس",
+      "updatedAt": "2026-12-13T15:57:05.790Z"
+    },
+    {
+      "id": "tua_yousef",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_yousef",
+      "totalFee": 13500,
+      "updatedAt": "2026-12-13T15:57:05.790Z"
+    },
+    {
+      "id": "tua_265bd48ac0a9",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_e3bb38e991be",
+      "totalFee": 12000,
+      "discountAmount": 0,
+      "updatedAt": "2026-12-17T11:14:52.335Z"
+    },
+    {
+      "id": "tua_792f8b42ba05",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_a6a6c480853c",
+      "totalFee": 1000000,
+      "discountAmount": 0,
+      "updatedAt": "2026-12-17T11:15:05.330Z"
+    }
+  ],
+  "tuitionPayments": [
+    {
+      "id": "pay_c8b452f459b4",
+      "receiptNumber": 1006,
+      "schoolId": "school_alnoor",
+      "studentId": "usr_a6a6c480853c",
+      "amount": 250000,
+      "remainingAfter": 750000,
+      "date": "2026-12-17",
+      "method": "cash",
+      "recordedById": "usr_alnoor_admin",
+      "recordedByName": "أ. خالد العتيبي",
+      "createdAt": "2026-12-17T11:15:05.337Z"
+    },
+    {
+      "id": "pay_1",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "amount": 5000,
+      "date": "2026-12-13",
+      "method": "transfer",
+      "notes": "القسط الأول",
+      "recordedById": "usr_alnoor_accountant",
+      "recordedByName": "أ. طارق المحاسب",
+      "createdAt": "2026-12-13T19:17:05.790Z",
+      "receiptNumber": 1001,
+      "remainingAfter": 7000
+    },
+    {
+      "id": "pay_2",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_ahmed",
+      "amount": 3000,
+      "date": "2026-12-14",
+      "method": "cash",
+      "notes": "دفعة ثانية",
+      "recordedById": "usr_alnoor_accountant",
+      "recordedByName": "أ. طارق المحاسب",
+      "createdAt": "2026-12-14T21:57:05.790Z",
+      "receiptNumber": 1004,
+      "remainingAfter": 4000
+    },
+    {
+      "id": "pay_3",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_lina",
+      "amount": 12000,
+      "date": "2026-12-13",
+      "method": "card",
+      "notes": "سداد سنوي كامل",
+      "recordedById": "usr_alnoor_accountant",
+      "recordedByName": "أ. طارق المحاسب",
+      "createdAt": "2026-12-13T20:57:05.790Z",
+      "receiptNumber": 1002,
+      "remainingAfter": 0
+    },
+    {
+      "id": "pay_4",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_omar",
+      "amount": 4000,
+      "date": "2026-12-13",
+      "method": "cash",
+      "notes": "دفعة التسجيل",
+      "recordedById": "usr_alnoor_accountant",
+      "recordedByName": "أ. طارق المحاسب",
+      "createdAt": "2026-12-13T22:37:05.790Z",
+      "receiptNumber": 1003,
+      "remainingAfter": 8000
+    },
+    {
+      "id": "pay_5",
+      "schoolId": "school_alnoor",
+      "studentId": "usr_stu_mariam",
+      "amount": 9000,
+      "date": "2026-12-14",
+      "method": "transfer",
+      "notes": "تحويل بنكي",
+      "recordedById": "usr_alnoor_accountant",
+      "recordedByName": "أ. طارق المحاسب",
+      "createdAt": "2026-12-14T23:37:05.790Z",
+      "receiptNumber": 1005,
+      "remainingAfter": 4500
+    }
+  ],
+  "sessions": [
+    {
+      "tokenHash": "30210ef1b7635934dd0f7ce93827c7396ac5067c4233ac4e2faece6f529a3a4c",
+      "userId": "usr_alnoor_admin",
+      "role": "school_admin",
+      "schoolId": "school_alnoor",
+      "expiresAt": 1797534898351,
+      "createdAt": 1797506098351
+    }
+  ],
+  "loginAttempts": [],
+  "phase2": {
+    "messages": [],
+    "polls": [],
+    "behaviorSkills": [],
+    "libraryFiles": [],
+    "tuitionFees": [],
+    "pushSubscriptions": []
+  },
+  "schoolReceiptSeq": {
+    "school_alnoor": 1007
+  },
+  "tuitionDiscounts": [],
+  "homeworkChecks": []
+}

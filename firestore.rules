@@ -1,0 +1,538 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar: Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar: Reusable Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedSignedIn() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdminEmail() {
+      return isVerifiedSignedIn() && request.auth.token.email == 'ae694181@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdminEmail() || (
+        isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedSignedIn() && ownerId == request.auth.uid;
+    }
+
+    // Pillar: Validation Blueprints matching firebase-blueprint.json
+    function isValidAdminMarker(data, adminUid) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == adminUid &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.email == request.auth.token.email &&
+        data.createdAt == request.time;
+    }
+
+    function isValidSchoolVault(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'ownerEmail',
+          'vaultKey',
+          'revision',
+          'schoolCount',
+          'userCount',
+          'recordCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'ownerEmail',
+          'vaultKey',
+          'revision',
+          'schoolCount',
+          'userCount',
+          'recordCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerEmail is string &&
+        data.ownerEmail.size() >= 3 &&
+        data.ownerEmail.size() <= 254 &&
+        data.vaultKey is string &&
+        data.vaultKey.size() >= 16 &&
+        data.vaultKey.size() <= 256 &&
+        data.revision is number &&
+        data.revision >= 0 &&
+        data.schoolCount is number &&
+        data.schoolCount >= 0 &&
+        data.userCount is number &&
+        data.userCount >= 0 &&
+        data.recordCount is number &&
+        data.recordCount >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidKind(kind) {
+      return kind is string &&
+        kind.size() >= 1 &&
+        kind.size() <= 40 &&
+        kind in [
+          'school',
+          'user',
+          'class',
+          'section',
+          'post',
+          'savedPost',
+          'homeworkSubmission',
+          'homeworkCheck',
+          'readReceipt',
+          'exam',
+          'calendarEvent',
+          'poll',
+          'libraryFile',
+          'grade',
+          'gradeAuditLog',
+          'attendance',
+          'behaviorNote',
+          'directMessage',
+          'schedule',
+          'notification',
+          'tuitionAccount',
+          'tuitionPayment',
+          'tuitionDiscount'
+        ];
+    }
+
+    function isValidVaultItem(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'kind',
+          'recordId',
+          'payload',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'kind',
+          'recordId',
+          'payload',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        isValidKind(data.kind) &&
+        isValidId(data.recordId) &&
+        data.payload is map &&
+        data.payload.keys().size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolDoc(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'revision', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'name', 'revision', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 160 &&
+        data.revision is number &&
+        data.revision >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolMember(data, schoolId, memberUid) {
+      return data.keys().hasAll(['uid', 'schoolId', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'schoolId', 'role', 'studentId', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == memberUid &&
+        data.schoolId == schoolId &&
+        data.role in ['school_admin', 'teacher', 'accountant', 'parent', 'student'] &&
+        (!('studentId' in data) || (data.studentId is string && data.studentId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolRecord(data, schoolId) {
+      return data.keys().hasAll([
+          'schoolId',
+          'ownerId',
+          'authorId',
+          'kind',
+          'recordId',
+          'payload',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'schoolId',
+          'ownerId',
+          'authorId',
+          'kind',
+          'recordId',
+          'studentId',
+          'payload',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.schoolId == schoolId &&
+        isValidId(data.ownerId) &&
+        data.authorId is string &&
+        data.authorId.size() >= 1 &&
+        data.authorId.size() <= 128 &&
+        isValidKind(data.kind) &&
+        isValidId(data.recordId) &&
+        (!('studentId' in data) || (data.studentId is string && data.studentId.size() <= 128)) &&
+        data.payload is map &&
+        data.payload.keys().size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isVaultOwnerOrAdmin(vaultId) {
+      return isAdmin() || (
+        isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/vaults/$(vaultId)) &&
+        get(/databases/$(database)/documents/vaults/$(vaultId)).data.ownerId == request.auth.uid
+      );
+    }
+
+    function isSchoolOwnerOrAdmin(schoolId) {
+      return isAdmin() || (
+        isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/schools/$(schoolId)) &&
+        get(/databases/$(database)/documents/schools/$(schoolId)).data.ownerId == request.auth.uid
+      );
+    }
+
+    function hasSchoolMember(schoolId) {
+      return isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/schools/$(schoolId)/members/$(request.auth.uid));
+    }
+
+    function schoolMemberData(schoolId) {
+      return get(/databases/$(database)/documents/schools/$(schoolId)/members/$(request.auth.uid)).data;
+    }
+
+    function isSchoolMemberRole(schoolId, roles) {
+      return hasSchoolMember(schoolId) && schoolMemberData(schoolId).role in roles;
+    }
+
+    function isPublicAcademicKind(kind) {
+      return kind in [
+        'school',
+        'class',
+        'section',
+        'post',
+        'exam',
+        'calendarEvent',
+        'poll',
+        'libraryFile',
+        'schedule'
+      ];
+    }
+
+    function canReadSchoolRecord(schoolId, data) {
+      return isSchoolOwnerOrAdmin(schoolId) ||
+        isSchoolMemberRole(schoolId, ['school_admin']) ||
+        (isSchoolMemberRole(schoolId, ['teacher', 'accountant']) && data.kind != 'user') ||
+        (isSchoolMemberRole(schoolId, ['student', 'parent']) && (
+          isPublicAcademicKind(data.kind) ||
+          (
+            'studentId' in data &&
+            'studentId' in schoolMemberData(schoolId) &&
+            data.studentId == schoolMemberData(schoolId).studentId
+          )
+        ));
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) &&
+        isBootstrappedAdminEmail() &&
+        adminUid == request.auth.uid &&
+        isValidAdminMarker(incoming(), adminUid);
+      allow update, delete: if false;
+    }
+
+    match /vaults/{vaultId} {
+      allow get: if isValidId(vaultId) && isVerifiedSignedIn() && (
+        isAdmin() ||
+        (resource == null && vaultId == request.auth.uid) ||
+        (resource != null && isOwner(existing().ownerId))
+      );
+      allow list: if isVerifiedSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(vaultId) &&
+        isVerifiedSignedIn() &&
+        isValidSchoolVault(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().ownerEmail == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (vaultId == request.auth.uid || isAdmin());
+
+      allow update: if isValidId(vaultId) &&
+        isVerifiedSignedIn() &&
+        isValidSchoolVault(incoming()) &&
+        (isOwner(existing().ownerId) || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().ownerEmail == existing().ownerEmail &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().revision >= existing().revision &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'vaultKey',
+          'revision',
+          'schoolCount',
+          'userCount',
+          'recordCount',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(vaultId) && (isOwner(existing().ownerId) || isAdmin());
+
+      match /items/{itemId} {
+        allow get: if isValidId(vaultId) &&
+          isValidId(itemId) &&
+          isVaultOwnerOrAdmin(vaultId) &&
+          (existing().ownerId == request.auth.uid || isAdmin());
+
+        allow list: if isValidId(vaultId) &&
+          isVaultOwnerOrAdmin(vaultId) &&
+          (existing().ownerId == request.auth.uid || isAdmin());
+
+        allow create: if isValidId(vaultId) &&
+          isValidId(itemId) &&
+          isVerifiedSignedIn() &&
+          isValidVaultItem(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/vaults/$(vaultId)) &&
+          (
+            get(/databases/$(database)/documents/vaults/$(vaultId)).data.ownerId == request.auth.uid ||
+            isAdmin()
+          );
+
+        allow update: if isValidId(vaultId) &&
+          isValidId(itemId) &&
+          isVerifiedSignedIn() &&
+          isValidVaultItem(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().kind == existing().kind &&
+          incoming().recordId == existing().recordId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isVaultOwnerOrAdmin(vaultId) &&
+          (existing().ownerId == request.auth.uid || isAdmin()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'updatedAt']);
+
+        allow delete: if isValidId(vaultId) &&
+          isValidId(itemId) &&
+          isVaultOwnerOrAdmin(vaultId) &&
+          (existing().ownerId == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /schools/{schoolId} {
+      allow get: if isValidId(schoolId) && (
+        isSchoolOwnerOrAdmin(schoolId) ||
+        hasSchoolMember(schoolId)
+      );
+      allow list: if isVerifiedSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(schoolId) &&
+        isVerifiedSignedIn() &&
+        isValidSchoolDoc(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(schoolId) &&
+        isVerifiedSignedIn() &&
+        isValidSchoolDoc(incoming()) &&
+        (isSchoolOwnerOrAdmin(schoolId) || isSchoolMemberRole(schoolId, ['school_admin'])) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().revision >= existing().revision &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'revision', 'updatedAt']);
+
+      allow delete: if isValidId(schoolId) && isSchoolOwnerOrAdmin(schoolId);
+
+      match /members/{memberUid} {
+        allow get: if isValidId(schoolId) &&
+          isValidId(memberUid) &&
+          (
+            isOwner(memberUid) ||
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin'])
+          );
+        allow list: if isValidId(schoolId) &&
+          (isSchoolOwnerOrAdmin(schoolId) || isSchoolMemberRole(schoolId, ['school_admin'])) &&
+          existing().schoolId == schoolId;
+
+        allow create: if isValidId(schoolId) &&
+          isValidId(memberUid) &&
+          isVerifiedSignedIn() &&
+          isValidSchoolMember(incoming(), schoolId, memberUid) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin'])
+          );
+
+        allow update: if isValidId(schoolId) &&
+          isValidId(memberUid) &&
+          isVerifiedSignedIn() &&
+          isValidSchoolMember(incoming(), schoolId, memberUid) &&
+          incoming().uid == existing().uid &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin'])
+          ) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['role', 'studentId', 'updatedAt']);
+
+        allow delete: if isValidId(schoolId) &&
+          isValidId(memberUid) &&
+          (
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin'])
+          );
+      }
+
+      match /records/{recordId} {
+        allow get: if isValidId(schoolId) &&
+          isValidId(recordId) &&
+          canReadSchoolRecord(schoolId, existing());
+
+        allow list: if isValidId(schoolId) &&
+          canReadSchoolRecord(schoolId, existing());
+
+        allow create: if isValidId(schoolId) &&
+          isValidId(recordId) &&
+          isVerifiedSignedIn() &&
+          isValidSchoolRecord(incoming(), schoolId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/schools/$(schoolId)) &&
+          (
+            (
+              (isSchoolOwnerOrAdmin(schoolId) || isSchoolMemberRole(schoolId, ['school_admin'])) &&
+              incoming().ownerId == request.auth.uid
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['accountant']) &&
+              incoming().authorId == request.auth.uid &&
+              incoming().kind in ['tuitionAccount', 'tuitionPayment', 'tuitionDiscount']
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['teacher']) &&
+              incoming().authorId == request.auth.uid &&
+              incoming().kind in ['grade', 'post', 'homeworkCheck', 'attendance', 'exam', 'libraryFile'] &&
+              (incoming().kind != 'post' || !('type' in incoming().payload) || incoming().payload.type != 'announcement')
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['student']) &&
+              incoming().authorId == request.auth.uid &&
+              incoming().kind in ['homeworkSubmission', 'readReceipt', 'savedPost']
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['parent']) &&
+              incoming().authorId == request.auth.uid &&
+              incoming().kind == 'readReceipt'
+            )
+          );
+
+        allow update: if isValidId(schoolId) &&
+          isValidId(recordId) &&
+          isVerifiedSignedIn() &&
+          isValidSchoolRecord(incoming(), schoolId) &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().authorId == existing().authorId &&
+          incoming().kind == existing().kind &&
+          incoming().recordId == existing().recordId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'updatedAt']) &&
+          (
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin']) ||
+            (
+              isSchoolMemberRole(schoolId, ['accountant']) &&
+              existing().kind in ['tuitionAccount', 'tuitionPayment', 'tuitionDiscount']
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['teacher']) &&
+              existing().authorId == request.auth.uid &&
+              existing().kind in ['grade', 'post', 'homeworkCheck', 'attendance', 'exam', 'libraryFile'] &&
+              (existing().kind != 'post' || !('type' in incoming().payload) || incoming().payload.type != 'announcement')
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['student']) &&
+              'studentId' in existing() &&
+              'studentId' in schoolMemberData(schoolId) &&
+              existing().studentId == schoolMemberData(schoolId).studentId &&
+              existing().kind in ['notification', 'readReceipt', 'savedPost', 'homeworkSubmission']
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['parent']) &&
+              'studentId' in existing() &&
+              'studentId' in schoolMemberData(schoolId) &&
+              existing().studentId == schoolMemberData(schoolId).studentId &&
+              existing().kind in ['notification', 'readReceipt']
+            )
+          );
+
+        allow delete: if isValidId(schoolId) &&
+          isValidId(recordId) &&
+          (
+            isSchoolOwnerOrAdmin(schoolId) ||
+            isSchoolMemberRole(schoolId, ['school_admin']) ||
+            (
+              isSchoolMemberRole(schoolId, ['accountant']) &&
+              existing().kind in ['tuitionAccount', 'tuitionPayment', 'tuitionDiscount']
+            ) ||
+            (
+              isSchoolMemberRole(schoolId, ['teacher']) &&
+              existing().authorId == request.auth.uid &&
+              existing().kind in ['grade', 'post', 'homeworkCheck', 'attendance', 'exam', 'libraryFile']
+            )
+          );
+      }
+    }
+  }
+}

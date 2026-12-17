@@ -1,0 +1,374 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    overflow: hidden;
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  #app-scroll-root {
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    -webkit-user-select: text;
+    user-select: text;
+    scroll-margin-top: 76px;
+    scroll-margin-bottom: 84px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* RTL Page transition (fade + subtle slide from right) */
+.page {
+  animation: pageIn .26s var(--ease) both;
+  will-change: transform, opacity;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Tactile buttons + ripple wave */
+.btn {
+  transition: transform .15s var(--ease), box-shadow .15s, background-color .15s, opacity .15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn:active {
+  transform: scale(.96);
+}
+.btn-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: currentColor;
+  opacity: .2;
+  transform: scale(0);
+  animation: btnRipple 460ms var(--ease) forwards;
+}
+@keyframes btnRipple {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Staggered list/cards (capped cleanly for long lists) */
+.item {
+  opacity: 0;
+  animation: fadeUp .36s var(--ease) forwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 32ms);
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #e8edf3 25%, #f8fafc 50%, #e8edf3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.15s linear infinite;
+  border-radius: 10px;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Bottom sheet / modal & Shared-Origin Expand/Collapse */
+.backdrop {
+  background: rgba(15, 23, 42, .42);
+  backdrop-filter: blur(5px);
+  animation: fade .24s var(--ease) both;
+}
+.backdrop-exit {
+  background: rgba(15, 23, 42, .42);
+  backdrop-filter: blur(5px);
+  animation: fadeOut .2s var(--ease) both;
+}
+.sheet {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 85%);
+  animation: slideUpOrigin .3s var(--ease) both;
+  border-radius: 20px 20px 0 0;
+  will-change: transform, opacity;
+}
+.sheet-exit {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 85%);
+  animation: slideDownOrigin .2s var(--ease) both;
+  border-radius: 20px 20px 0 0;
+  will-change: transform, opacity;
+}
+.origin-expand {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 40%);
+  animation: originExpandIn .3s var(--ease) both;
+  will-change: transform, opacity;
+}
+.origin-collapse {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 40%);
+  animation: originCollapseOut .21s var(--ease) both;
+  will-change: transform, opacity;
+}
+.origin-modal-enter {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+  animation: originModalIn .28s var(--ease) both;
+  will-change: transform, opacity;
+}
+.origin-modal-exit {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+  animation: originModalOut .2s var(--ease) both;
+  will-change: transform, opacity;
+}
+
+@keyframes originExpandIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--origin-dx, 0px), var(--origin-dy, 18px), 0) scale(.88);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes originCollapseOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--origin-dx, 0px), var(--origin-dy, 18px), 0) scale(.88);
+  }
+}
+@keyframes originModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--origin-dx, 0px), var(--origin-dy, 20px), 0) scale(.84);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes originModalOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--origin-dx, 0px), var(--origin-dy, 20px), 0) scale(.84);
+  }
+}
+@keyframes slideUpOrigin {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes slideDownOrigin {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(.92);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Toast */
+.toast {
+  animation: toastIn .35s var(--ease) both;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Error shake */
+.shake {
+  animation: shake .4s;
+}
+@keyframes shake {
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+/* Success checkmark stroke animation */
+.check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck .45s var(--ease) .1s forwards;
+}
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Bottom nav sliding active indicator + icon bounce */
+.nav-indicator {
+  transition: transform .3s var(--ease);
+}
+.nav-icon-active {
+  animation: iconBounce .35s var(--ease);
+}
+@keyframes iconBounce {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18) translateY(-2px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Animated progress bar (GPU compositor only) */
+.progress-fill {
+  transform-origin: right center;
+  transition: transform .65s var(--ease);
+  will-change: transform;
+}
+
+/* Splash intro screen */
+.splash-emblem {
+  animation: splashPop .55s var(--ease) both;
+}
+.splash-fade-out {
+  animation: splashOut .32s var(--ease) forwards;
+}
+@keyframes splashPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes splashOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+}
